@@ -1,0 +1,12 @@
+[
+  {
+    "version": "0.0.0",
+    "date": "DD-MM-YYYY",
+    "changes": ["Update 1", "Update 2"]
+  },
+  {
+    "version": "0.0.1",
+    "date": "DD-MM-YYYY",
+    "changes": ["Update 1", "Update 2"]
+  }
+]
