@@ -13,8 +13,7 @@ module.exports = {
   category: "admin",
 
   async execute(client, message, args) {
-    const generalChatId = client.generalChatId;
-    const generalChat = client.channels.cache.get(generalChatId);
+    const generalChat = client.channels.cache.get(client.config.generalChatId);
 
     const msg = new ContainerBuilder().addTextDisplayComponents((textDisplay) =>
       textDisplay.setContent(

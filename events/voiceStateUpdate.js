@@ -2,16 +2,16 @@ module.exports = {
   name: "voiceStateUpdate",
 
   async execute(client, oldState, newState) {
-    const createVoiceChannelId = client.createVoiceChannelId;
+    const createVoiceChannelId = client.config.createVoiceChannelId;
 
     if (newState.channelId === createVoiceChannelId) {
       await createVoiceChannel(client, newState);
     }
 
-    const protectedVoiceChannel = client.protectedVoiceChannel;
+    const protectedVoiceChannelIds = client.config.protectedVoiceChannelIds;
 
     if (!oldState.channelId) return;
-    if (protectedVoiceChannel.includes(oldState.channelId)) return;
+    if (protectedVoiceChannelIds.includes(oldState.channelId)) return;
 
     if (oldState.channelId !== createVoiceChannelId) {
       const oldVoiceChannel = oldState.channel;
